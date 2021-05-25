@@ -51,10 +51,34 @@ See https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/ for further i
 ## Guidelines
 
 ### testing
+The project uses the django testing environment.
+To write your own unittest you need a python file labeled `test_`. Within there need to be class extending `TestCase`.
+On test execution all methodes in test classes are invoked an run.\
+For an example on unittests consult `test_archiver` and `test_boundedExecutor`.
+
+There is Pipeline checking regression by running the django test environment: `python manage.py test`.\
+You are encouraged to run the tests locally beforehand.
 
 ### logging
+For logging use djangos logging environment.  
+Configuration can be found in `embark/settings.py` as dict `LOGGING`.
+Logs can be inspected at `embark/logs/*.log`
+
+Usage (this will create the logfile 'web'):
+```console
+logger = logging.getLogger('web')
+
+[...]
+
+logger.info("my very own log message")
+```
+
+For further reading see [how to logging](https://docs.python.org/3/howto/logging.html).
 
 ### codestyle
-
+Every contributor is obliged to the PEP8 coding style on python code.
+To check your conformity with pep8 locally: `pycodestyle . `  
+To get further information about the violation run: `pycodestyle --show-source . `  
+For further setting see [pycodestyle documentation](https://pycodestyle.pycqa.org/en/latest/intro.html)
 
 
