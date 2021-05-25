@@ -38,12 +38,15 @@ Unittest labeled as `test_boundedExecutor`.
 ### models
 There are currently 2 different models:
 * FirmwareFile:\
-Used to track zipped firmwares. Featuring FileField as well as DateTimeField.
+Used to track zipped firmwares. Featuring `FileField` as well as `DateTimeField`.
 * Firmware:\
-Used to track Analyzed firmwares. Custom fields provide additional attribute for defining expert field: CharFieldExpertMode, BooleanFieldExpertMode.\
- Fields include reference to FirmwareFile, basic fields (e.g. version, vendor, architecture) and expert fields (e.g. web-report, multi-threading, dependencies)
+Used to track Analyzed firmwares. Custom fields provide additional attribute for defining expert field: `CharFieldExpertMode`, `BooleanFieldExpertMode`.\
+ Fields include reference to FirmwareFile, basic fields (e.g. version, vendor, architecture) and expert fields (e.g. web-report, multi-threading, dependencies). \
+For further information on available flags consult the script like this: `emba.sh -h`
 
 ### forms
+The current forms are generated from above defined models. The forms additionally take care of html attributes like expert mode and class on instancing.\
+See https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/ for further information.
 
 ## Guidelines
 
