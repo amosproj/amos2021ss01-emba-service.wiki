@@ -31,6 +31,13 @@ The inotify reader class uses a python wrapper for the linux system call inotify
 
 ### asgi
 
+For live data exchange between server and client, the Django framework provides us with websocket communication via asgi, which is also called Django Channels. For server side handling the framework has the consumers.py class in place, whereas for client side handling you just have to open a websocket connection, opening the IP and Port specified in the backend. The url routing is declared in the routing.py file, which is the equivalent to the urls.py file for HTTP communication
+
+## Frontend - embaServiceDashboard.js
+
+This script running on client side, takes the information sent vi
+
+## Backend - consumers.py
 
 ## Database
 
