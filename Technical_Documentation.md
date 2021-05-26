@@ -26,9 +26,6 @@ Internally it uses additional `BoundedSemaphore` to track the current load, on `
 On `submit_firmware`, the Archiver is utilized to unpack the selected firmware to an new directory and also starting the `emba.sh` process with the blocking `subprocess.call`.\
 Unittest labeled as `test_boundedExecutor`.
 
-### inotify_wrap.py
-The inotify reader class uses a python wrapper for the linux system call inotify(7). In our implementation, it adds a watch on the emba.log and sends events whenever the file changed. In this way we can trigger the next steps for live reading the emba.log.
-
 ## asgi
 
 For live data exchange between server and client, the Django framework provides us with websocket communication via asgi, which is also called Django Channels. For server side handling the framework has the consumers.py class in place, whereas for client side handling you just have to open a websocket connection, opening the IP and Port specified in the backend. As a result, multiple clients can connect to the backend. The url routing is declared in the routing.py file, which is the equivalent to the urls.py file for HTTP communication.
@@ -40,6 +37,9 @@ This script running on client side, takes the messages sent via websocket, to sh
 ### Backend - consumers.py
 
 Our current server implementation creates a temporary empty log file and then waits in a blocking loop for new file changes on the emba.log via the inotify wrap. Whenever the log file has changed, the difference between the emba.log file and the temporary log file is calculated via a python difflib script and passed to rxpy method for further processing. After extracting the relevant information a message dictionary is updated and sent to the client. Then the changes are written to the temporary log file so that future diff computations will be correct. 
+
+### inotify_wrap.py
+The inotify reader class uses a python wrapper for the linux system call inotify(7). In our implementation, it adds a watch on the emba.log and sends events whenever the file changed. In this way we can trigger the next steps for live reading the emba.log.
 
 ## Database
 
