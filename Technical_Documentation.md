@@ -27,6 +27,7 @@ On `submit_firmware`, the Archiver is utilized to unpack the selected firmware t
 Unittest labeled as `test_boundedExecutor`.
 
 ### inotify log reader
+The inotify reader class uses a python wrapper for the linux system call inotify(7). In our implementation, it adds a watch on the emba.log and sends events whenever the file changed. In this way we can trigger the next steps for live reading the emba.log.
 
 ### asgi
 
