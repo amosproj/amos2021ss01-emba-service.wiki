@@ -8,10 +8,8 @@ The navigation is done via left sidebar, featuring the **upload/analyze page** t
 ### file uploading
 After navigating to the upload page, there is either the possibility to upload via drag and drop or via explicitly selecting the file from system. After uploading a firmware the user can either decide to upload more firmware files or just head over to analyse. There the User has to select his Firmware file to analyze and specify the flags. You may add expert flags after activating them by slider.
 
-### analyzing
+### analyzing / supervising
 The analyze step is completely independent from the User. Nevertheless can be observed in the service dashboard displaying the current progress, executing stage and currently processed module.
-
-### supervising
 
 ### results
 TODO
