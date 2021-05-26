@@ -2,9 +2,14 @@
 
 ### authentication
 
+### navigation
+The navigation is done via left sidebar, featuring the **upload/analyze page** to start the analyzer, the **service dashboard** showing the current progress and the **main dashboard** aggregating the collected data by fancy means 
+
 ### file uploading
-After navigating to the upload 
+After navigating to the upload page, there is either the possibility to upload via drag and drop or via explicitly selecting the file from system. After uploading a firmware the user can either decide to upload more firmware files or just head over to analyse. There the User has to select his Firmware file to analyze and specify the flags. You may add expert flags after activating them by slider.
+
 ### analyzing
+The analyze step is completely independent from the User. Nevertheless can be observed in the service dashboard displaying the current progress, executing stage and currently processed module.
 
 ### supervising
 
