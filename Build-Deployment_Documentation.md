@@ -61,7 +61,6 @@ REDIS_HOST=6379
 6. How to exec into your emba-django container  
 `docker exec -it amos-ss2021-emba-service_emba_1 bash`
 
-```
 
 ### Testing Django setup
 
