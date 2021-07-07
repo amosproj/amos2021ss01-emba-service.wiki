@@ -51,11 +51,10 @@ MYSQL_DATABASE =<Same as DATABASE_NAME>
 REDIS_HOST=0.0.0.0(or host.docker.internal for windows)
 REDIS_HOST=6379
 ```
-
 3. Bring your containers up  
 `docker-compose up -d`
 
-   
+
 4. Restart your emba container. Since there is no explicit dependency between containers declared in docker-compose file, you might need to restart your emba container.  
 `docker-compose restart emba`
 
@@ -63,8 +62,6 @@ REDIS_HOST=6379
 `docker exec -it amos-ss2021-emba-service_emba_1 bash`
 
 ```
-
-
 
 ### Testing Django setup
 
