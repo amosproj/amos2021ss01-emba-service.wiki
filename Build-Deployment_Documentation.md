@@ -23,6 +23,9 @@ Refer to `template.env`, you will see the following env variables
 4. DATABASE_HOST: host of the database
 5. DATABASE_PORT: port
 6. MYSQL_ROOT_PASSWORD: Root password. Always equal to DATABASE_PASSWORD for our dev setups
+7. MYSQL_DATABASE: Database that gets created on MySql Container startup. Same as DATABASE_NAME
+8. REDIS_HOST: Host of Redis DB
+9. REDIS_PORT: Port of Redis DB
 ``` 
 
 We are not maintaining a central copy for now. Till then please main your own copy wherever you setup your dev environment.
@@ -44,30 +47,21 @@ DATABASE_PASSWORD=<value of MYSQL_ROOT_PASSWORD>
 DATABASE_HOST=0.0.0.0(or host.docker.internal for windows)
 DATABASE_PORT=3306
 MYSQL_ROOT_PASSWORD=<This should be set>
+MYSQL_DATABASE =<Same as DATABASE_NAME> 
+REDIS_HOST=0.0.0.0(or host.docker.internal for windows)
+REDIS_HOST=6379
 ```
 
 3. Bring your containers up  
 `docker-compose up -d`
 
    
-4. Now you can exec into the mysql container and create your database.
-```
-docker exec -it amos-ss2021-emba-service_auth-db_1 bash
-mysql -p
-```
-When prompted for a password enter the value in `MYSQL_ROOT_PASSWORD`  
-`Create database <value in DATABASE_NAME>`
-
-5. Restart your containers. This additional step is neccessary since there is no dependency between the containers. And django would try to connect to DB not there yet and fail.  
+4. Restart your emba container. Since there is no explicit dependency between containers declared in docker-compose file, you might need to restart your emba container.  
 `docker-compose restart emba`
 
-6. Exec into your emba-django container  
+6. How to exec into your emba-django container  
 `docker exec -it amos-ss2021-emba-service_emba_1 bash`
 
-7. Run migrations
-```
-python3 manage.py makemigrations uploader users
-python3 manage.py migrate
 ```
 
 
