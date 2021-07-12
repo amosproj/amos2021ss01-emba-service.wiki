@@ -3,26 +3,28 @@
 ## Modules
 
 ### Django apps
-There are two django apps in the current project.
+`embark` folder in the root repo houses the django application
 #### uploader
+------
 This app is responsible for uploading firmwares, running emba commands and saving results and metadata into SQL database
 ##### models.py
 `uploader` app has following models
-- FirmwareFile: Stores path of firmware file on disk.
-- Firmware: This is an instance of emba run command. It has a linked `FirmwareFile` and corresponding flags for that emba run command. The path of `emba_logs` of this run is also inferred from this model.
-- Result: This models stores the results after emba.sh aggregates them into a CSV file.
+- `FirmwareFile`: Stores path of firmware file on disk.
+- `Firmware`: This is an instance of emba run command. It has a linked `FirmwareFile` and corresponding flags for that emba run command. The path of `emba_logs` of this run is also inferred from this model. Custom fields provide additional attribute for defining expert field: `CharFieldExpertMode`, `BooleanFieldExpertMode`.
+- `Result`: This models stores the results after emba.sh aggregates them into a CSV file.
+- `DeleteFirmware`: Stores firmware model selected for deletion
+- `ResourceTimestamp`: Sores system details like cpu and memory usage at scheduled time intervals.
 ##### views.py
-
 ###### CRUD
    - `save_file`: POST request to upload file.
       ```
       POST with file
-      \home/upload/<int:refreshed>/save_file
+      /home/upload/<int:refreshed>/save_file
        
       ```
    - `delete_file`: deletes already uploaded firmware files
       ```
-      /home/delete/
+      POST /home/delete/
       ```
 ###### Auth
    - `logout_view`: Logout the user
@@ -33,71 +35,87 @@ This app is responsible for uploading firmwares, running emba commands and savin
    - `login`: Renders login page
       ```
       /
+
+      Response: HTML('templates/uploader/login.html')
       ```
    - `home`: Renders home page
       ```
-      home/
+      GET /home/
+      
+      Response: HTML('templates/uploader/home.html')
       ```
    - `service_dashboard`: Renders the service dashboard on click of service dashboard in Main Menu.
       ```
-      /home/serviceDashboard/
+      GET /home/serviceDashboard/
+      
+      Response: HTML('templates/uploader/embaServiceDashboard.html')
       ```
    - `report_dashboard`: Renders the service dashboard on click of reports option in Main Menu.
       ```
-      /home/reportDashboard/
+      GET /home/reportDashboard/
+
+      Response: HTML('templates/uploader/reportDashboard.html')
       ```
    - `individual_report_dashboard`: Renders individual reports. Click on the `Details` button for any Firmware in `Reports` section
       ```
-      /home/individualReportDashboard/<int:analyze_id>
-      ```
-   - `reports`: Renders 
-      ```
+      GET /home/individualReportDashboard/<int:analyze_id>
+
+      Response: HTML('templates/uploader/individualReportDashboard.html')
       ```
    - `main_dashboard`: Renders the main dashboard when user logs in
       ```
-      /home/mainDashboard/
+      GET /home/mainDashboard/
+
+      Response: HTML('templates/uploader/mainDashboard.html')
       ```
 
 
 ###### Functional 
    - `download_zipped`: Downloads the logs in zipped firmware for given emba run of a Firmware. 
       ```
+      GET /download_zipped/<int:analyze_id>/
       ```
    - `start_analysis`: Starts analysis of a firmware. 
       ```
+      POST /home/upload/<int:refreshed>/
       ```
    - `get_load`: CPU and Memory Usage. 
       ```
+      GET /get/load/
       ```
    - `get_individual_report`: Instance of Result model as dict for given emba run. 
       ```
+      GET /get_individual_report/<int:analyze_id>/
       ```
    - `get_accumulated_reports`: Report of all firwares analyzed till date.
       ```
+      GET /get_accumulated_reports/
       ```
 
 ##### boundedExecutor.py
 ###### BoundedExecutor
-The `BoundedExecutor` class is basically an extended wrapper around pythons `ThreadPoolExecutor` to support a selectable finite upper bound for running processes.
-####### Methods
+The `BoundedExecutor` class is basically an extended wrapper around pythons `ThreadPoolExecutor` to support a selectable finite upper bound for running processes. Internally it uses additional `BoundedSemaphore` to track the current load, on `submit()` the semaphore is decremented and on finished process incremented.\
+On `submit_firmware`, the `Archiver` class is used to unpack the selected firmware to a new directory and also starting the `emba.sh` process with the blocking `subprocess.call`.\
 Methods are documented properly in `embark/uploader/boundedExecutor.py`
+
+Unit tests labeled as `test_boundedExecutor.py`.
 
 
 ##### archiver.py
 ###### Archiver
 The `Archiver` class is basically an extended wrapper around shutils to support all common archive formats.\
-It supports packing, unpacking and validating of different archive types.
-####### Methods
+It supports packing, unpacking and validating of different archive types. 
+  
 Methods are documented properly in `embark/uploader/archiver.py`
 
+Unit tests labeled as `test_archiver.py`.
 
-
-###### Unit Tests
-Unit tests labeled as `test_archiver`.
-
-
+##### forms.py
+The current forms are generated from above defined models. The forms additionally take care of html attributes like expert mode and class on instancing.\
+See https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/ for further information.
 
 #### users
+------
 This app manages sign-in and sign-up functionalities.
 ##### models.py
 `users` app has following models
@@ -105,69 +123,115 @@ This app manages sign-in and sign-up functionalities.
 
 ##### views.py
 ###### Auth
-   - `signup`: POST /signup
+   - `signup`: For new user
       ```
-       {
+      POST /signup
+      Request: {
           "email": "",
           "password": "",
           "confirm_password": ""
         }
       ```
-   - `signin`: POST /signin
+   - `signin`: For registered user
       ```
-       {
+       POST /signin
+       Request: {
           "email": "",
-          "password": "",
-          "confirm_password": ""
+          "password": ""
         }
       ```
+#### embark
+------
+This is the settings folder for diango application. However in this project it also contains additional files.
+##### consumers.py
+###### WSConsumer
+Extension of `WebsocketConsumer` class from `django-channels` to act as cosumer of websockets.
+- This class is responsible for establishing a web-socket connection from the frontend.
+- It also accesses redis database through `CHANNEL_LAYER` declared in `settings.py` in the same folder to send real time events to frontend.
+- These events are grouped by `id` of the `Firmware` model, `emba.sh` is running for.
+##### logreader.py
+###### LogReader
+- Our current server implementation creates a temporary empty log file and then waits in a blocking loop for new file changes on the emba.log via the inotify wrap.
+- Whenever the log file has changed, the difference between the emba.log file and the temporary log file is calculated via a python difflib script and passed to rxpy method for further processing.
+- After extracting the relevant information a message dictionary is updated for relevant `Firmware` instance for which `emba` process in running.
+- This message dictionary is pushed to the Redis Database to be consumed by `WSConsumer`.
+- Uses inotify_wrap.py
+- The inotify reader class uses a python wrapper for the linux system call inotify(7). In our implementation, it adds a watch on the emba.log and sends events whenever the file changed. In this way we can trigger the next steps for live reading the emba.log.
+- More details can be found in `embark/embark/logreader.py`
 
 
+##### routing.py
+Just like `urls.py` a file containing routes for web-sockets to corresponding extentions of `WebsocketConsumer` class from `django-channels`
 
-### file uploading
 
-### Archiver
-The Archiver is basically an extended wrapper around shutils to support all common archive formats.\
-It supports packing, unpacking and validating of different archive types.\
-Unittest labeled as `test_archiver`.
+### Frontend
 
-### BoundedExecutor
-The BoundedExecutor is basically an extended wrapper around pythons `ThreadPoolExecutor` to support a selectable finite upper bound for running processes.\
-Internally it uses additional `BoundedSemaphore` to track the current load, on `submit()` the semaphore ius decremented on finished process incremented.\
-On `submit_firmware`, the Archiver is utilized to unpack the selected firmware to an new directory and also starting the `emba.sh` process with the blocking `subprocess.call`.\
-Unittest labeled as `test_boundedExecutor`.
-
-## asgi
-
-For live data exchange between server and client, the Django framework provides us with websocket communication via asgi, which is also called Django Channels. For server side handling the framework has the consumers.py class in place, whereas for client side handling you just have to open a websocket connection, opening the IP and Port specified in the backend. As a result, multiple clients can connect to the backend. The url routing is declared in the routing.py file, which is the equivalent to the urls.py file for HTTP communication.
-
-### Frontend - embaServiceDashboard.js
+#### embaServiceDashboard.js
+------
 
 This script running on client side, takes the messages sent via websocket, to show live information about running emba processes in the backend. Currently, it displays the percentage, the current module as well as the current phase, the emba process is currently in. In the future, it shows a container per process with the previous information extended by the firmware name and some other details about the backend procedures.
 
-### Backend - consumers.py
 
-Our current server implementation creates a temporary empty log file and then waits in a blocking loop for new file changes on the emba.log via the inotify wrap. Whenever the log file has changed, the difference between the emba.log file and the temporary log file is calculated via a python difflib script and passed to rxpy method for further processing. After extracting the relevant information a message dictionary is updated and sent to the client. Then the changes are written to the temporary log file so that future diff computations will be correct. 
 
-### inotify_wrap.py
-The inotify reader class uses a python wrapper for the linux system call inotify(7). In our implementation, it adds a watch on the emba.log and sends events whenever the file changed. In this way we can trigger the next steps for live reading the emba.log.
+ 
+## Docker and docker-compose.
+- We use a single `Dockerfile` to take code from `emba` and `embark` folders and install all dependencies for our docker image.
+- We use docker-compose for orchestrating the entire architecture as a set of services.
+     - auth-db: MySQl database.
+     - emba: Container that houses the original `emba` repo behind web layer supported by `embark` django application.
+     - redis: For redis database.
+- We run everything in Host mode and for now there is no dependency between containers mentioned in compose file. Although there is a dependency between `emba` service and `auth-db` service.
+- TODO: `emba` service depends on `auth-db` service. Add explicit `depends_on` directive in `docker-compose.yml`.
+- To make development faster we additionaly mount the entire `embark` folder as a volume in `docker-compose.yml`.
+- We open two ports for `emba` service. One for HTTP/1 connections and other for HTTP/2(Websockets)
+- `entrypoint.sh`: Shell script to run on container start.
+
+
+## uwsgi and asgi setup
+
+### uwsgi
+django comes with inbuilt setup of uwsgi to deploy the application behin UWSGI web server for proper process and worker management.
+
+### asgi
+For live data exchange between server and client, the Django framework provides us with websocket communication via asgi, which is also called Django Channels. For server side handling the framework has the consumers.py class in place, whereas for client side handling you just have to open a websocket connection, opening the IP and Port specified in the backend. As a result, multiple clients can connect to the backend. The url routing is declared in the routing.py file, which is the equivalent to the urls.py file for HTTP communication.
+
+### Running
+We deploy UWSGI using the uWSGI library for python and asgi application using daphne server.
+
+
 
 ## Database
 
-### authentication
+### MySQL DB
+We use a MySql database as default db of our Django application. It is a part of `docker-compose.yml` in the root of our repo. This database serves the following purposes.
+1. Acts as house of all the models in the `uploader` and `users` apps.
+2. As a consequence of point 1,  this database stores locations and respective commands for firmwares.
+3. It also acts as datastore of results after the processing.
 
-### models
-There are currently 2 different models:
-* FirmwareFile:\
-Used to track zipped firmwares. Featuring `FileField` as well as `DateTimeField`.
-* Firmware:\
-Used to track Analyzed firmwares. Custom fields provide additional attribute for defining expert field: `CharFieldExpertMode`, `BooleanFieldExpertMode`.\
- Fields include reference to FirmwareFile, basic fields (e.g. version, vendor, architecture) and expert fields (e.g. web-report, multi-threading, dependencies). \
-For further information on available flags consult the script like this: `emba.sh -h`
+#### Setup([Refer to Build Documentation](https://github.com/amosproj/amos-ss2021-emba-service/wiki/Build-Deployment_Documentation))
+`docker-compose` takes care of all the setup for you with some minimal config required in your `.env` file. Following variables are used to create and access databases in mysql container.
+```
+DATABASE_NAME=<Name you are going to give your db>
+DATABASE_USER=root
+DATABASE_PASSWORD=<value of MYSQL_ROOT_PASSWORD>
+DATABASE_HOST=0.0.0.0(or host.docker.internal for windows)
+DATABASE_PORT=3306
+MYSQL_ROOT_PASSWORD=<This should be set>
+MYSQL_DATABASE =<Same as DATABASE_NAME> 
+```
 
-### forms
-The current forms are generated from above defined models. The forms additionally take care of html attributes like expert mode and class on instancing.\
-See https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/ for further information.
+
+### Redis
+We also use a Redis DB for caching intermediate results and events from various `emba.sh` runs. These events are not persisted permanently.
+Redis is mostly used as queue to store these events till they are pushed to be displayed on frontend through websockets.
+#### Setup([Refer to Build Documentation](https://github.com/amosproj/amos-ss2021-emba-service/wiki/Build-Deployment_Documentation))
+`docker-compose` takes care of all the setup for you with some minimal config required in your `.env` file. Following variables are required to access redis container.
+```
+REDIS_HOST=0.0.0.0(or host.docker.internal for docker desktop)
+REDIS_HOST=6379
+```
+
+
 
 ## Guidelines
 
@@ -175,14 +239,18 @@ See https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/ for further i
 The project uses the django testing environment.
 To write your own unittest you need a python file labeled `test_`. Within there need to be class extending `TestCase`.
 On test execution all methodes in test classes are invoked an run.\
-For an example on unittests consult `test_archiver` and `test_boundedExecutor`.
+#### Existing test cases:
+- `test_archiver.py`: For testing `Archiver` class in `embark/uploader/archiver.py`
+- `test_boundedExecutor.py`: For testing `BoundedExecutor` class in `embark/uploader/boundedExecutor.py`
+- `test_users.py`: Tests for `embark/users/views.py`
+- `test_logreader.py`: Tests for `embark/embark/logreader.py`
 
 There is Pipeline checking regression by running the django test environment: `python manage.py test`.\
 You are encouraged to run the tests locally beforehand.
 
-### logging
+### logging and debugging
 For logging use djangos logging environment.  
-Configuration can be found in `embark/settings.py` as dict `LOGGING`.
+Configuration can be found in `embark/settings.py` as `LOGGING`.
 Logs can be inspected at `embark/logs/*.log`
 
 Usage (this will create the logfile 'web'):
