@@ -1,9 +1,14 @@
 # User Documentation
 
-### authentication
+### Authentication
+At first your user together with a password needs to be registered as follows: \
+`curl -XPOST 'http://0.0.0.0:8000/signup' -d '{"email": "test@gmail.com", "password": "test", "confirm_password": "test"}'`
+Then you can enter your credentials on the start page.
 
-### navigation
-The navigation is done via left sidebar, featuring the **upload/analyze page** to start the analyzer, the **service dashboard** showing the current progress and the **main dashboard** aggregating the collected data by fancy means 
+### Navigation
+The navigation is done via left sidebar, featuring the **upload/analyze page** to start the analyzer, the **service dashboard** showing the current progress and the **main dashboard** aggregating the collected data by fancy means.
+This includes:
+* 
 
 ### file uploading
 After navigating to the upload page, there is either the possibility to upload via drag and drop or via explicitly selecting the file from system. After uploading a firmware the user can either decide to upload more firmware files or just head over to analyse. For future work with the uploaded images, there is a database in place, from which the user can choose previous uploaded firmware images. There the User has to select his Firmware file to analyze and specify the flags. You may add expert flags after activating them by slider.
