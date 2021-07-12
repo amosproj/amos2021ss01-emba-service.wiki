@@ -15,40 +15,86 @@ This app is responsible for uploading firmwares, running emba commands and savin
 
 ###### CRUD
    - `save_file`: POST request to upload file.
+      ```
+      POST with file
+      \home/upload/<int:refreshed>/save_file
+       
+      ```
    - `delete_file`: deletes already uploaded firmware files
+      ```
+      /home/delete/
+      ```
 ###### Auth
-   - `logout_view`: Logout the user 
+   - `logout_view`: Logout the user
+      ```
+      ```
 
 ###### Rendering HTMLs for Frontend
    - `login`: Renders login page
+      ```
+      /
+      ```
    - `home`: Renders home page
+      ```
+      home/
+      ```
    - `service_dashboard`: Renders the service dashboard on click of service dashboard in Main Menu.
+      ```
+      /home/serviceDashboard/
+      ```
    - `report_dashboard`: Renders the service dashboard on click of reports option in Main Menu.
+      ```
+      /home/reportDashboard/
+      ```
    - `individual_report_dashboard`: Renders individual reports. Click on the `Details` button for any Firmware in `Reports` section
+      ```
+      /home/individualReportDashboard/<int:analyze_id>
+      ```
    - `reports`: Renders 
+      ```
+      ```
    - `main_dashboard`: Renders the main dashboard when user logs in
+      ```
+      /home/mainDashboard/
+      ```
 
 
 ###### Functional 
-   - `download_zipped`: Downloads the logs in zipped firmware for given emba run of a Firmware.  
+   - `download_zipped`: Downloads the logs in zipped firmware for given emba run of a Firmware. 
+      ```
+      ```
    - `start_analysis`: Starts analysis of a firmware. 
+      ```
+      ```
    - `get_load`: CPU and Memory Usage. 
-   - `get_individual_report`: Instance of Result model as dict for given emba run.  
+      ```
+      ```
+   - `get_individual_report`: Instance of Result model as dict for given emba run. 
+      ```
+      ```
    - `get_accumulated_reports`: Report of all firwares analyzed till date.
+      ```
+      ```
 
 ##### boundedExecutor.py
 ###### BoundedExecutor
-The BoundedExecutor is basically an extended wrapper around pythons `ThreadPoolExecutor` to support a selectable finite upper bound for running processes.
+The `BoundedExecutor` class is basically an extended wrapper around pythons `ThreadPoolExecutor` to support a selectable finite upper bound for running processes.
 ####### Methods
-   - `submit` :
-   - `run_emba_cmd`:
-   - `run_emba_cmd_elavated`:
-   - `submit_firmware`:
-   - `shutdown`:
-   - `csv_read`:
+Methods are documented properly in `embark/uploader/boundedExecutor.py`
 
 
 ##### archiver.py
+###### Archiver
+The `Archiver` class is basically an extended wrapper around shutils to support all common archive formats.\
+It supports packing, unpacking and validating of different archive types.
+####### Methods
+Methods are documented properly in `embark/uploader/archiver.py`
+
+
+
+###### Unit Tests
+Unit tests labeled as `test_archiver`.
+
 
 
 #### users
