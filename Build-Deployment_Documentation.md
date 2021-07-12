@@ -82,6 +82,7 @@ You should get a response like this:
 Whenever you change any code in `embark`(django project). You will have to make it live. Since all our code is mounted through compose.
 Developers just need to run the following command -  
 `docker-compose restart emba`
+If you change code in the templates or static, just make sure your browser reloads the files e.g. just open in private browser window.
 
 
 ### Exec inside the containers
