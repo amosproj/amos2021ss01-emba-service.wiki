@@ -1,5 +1,8 @@
 # User Documentation
 
+![](https://www.directupload.net/file/d/6243/jauz9jxe_png.htm)
+[<img src="https://i.ibb.co/C6Jdbqb/Screenshot-2021-07-13-at-17-56-10-EMBArk.png" alt="drawing" width="500">]()
+
 ### Authentication
 Before accessing EMBArk register yourself with username and password: \
 `curl -XPOST 'http://0.0.0.0:8000/signup' -d '{"email": "test@gmail.com", "password": "test", "confirm_password": "test"}'`
@@ -8,10 +11,10 @@ Then you can enter your credentials to login on the Authentication page.
 ### Navigation
 The navigation is done via left sidebar, featuring logout at the bottom.
 The following sites are accessable:
-* [**main dashboard**](#Main Dashboard) aggregating the collected data by fancy means.
-* **upload/analyze page** to start the analyzer
-* **service dashboard** showing the current progress
-* **report dashboard** listing detailed information about processed firmware for further use
+* [**main dashboard**](#main-dashboard) aggregating the collected data by fancy means.
+* [**upload/analyze page**](#uploading-dashboard) to start the analyzer
+* [**service dashboard**](#service-dashboard) showing the current progress
+* [**report dashboard**](#report-dashboard) listing detailed information about processed firmware for further use
 
 ### Main Dashboard
 Compressed and aggregated data for overview and performance done by emba.
@@ -22,7 +25,7 @@ This includes (but not limited to):
 * Top strcpy binaries
 * Server Load Graph
 
-### Uploading Dashboard
+### Uploading / Analyzing Dashboard
 Uploading and Deleting on the left side.
 * Upload via drag and drop or via explicitly selecting the file from system
 * Delete Firmware by selecting the firmware and accepting dialogs
@@ -38,7 +41,7 @@ Nevertheless users can observe the current status of each emba application:
 * executing **stage**
 * current **module** being processed
 
-### Embark Report Dashboard
+### Report Dashboard
 Summary of all firmwares ever analyzed by emba.\
 Search and Sortable Table to easily find wanted reports.
 Actions on completed firmware analysis:
