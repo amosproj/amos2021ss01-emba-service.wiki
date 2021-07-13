@@ -11,7 +11,7 @@ This app is responsible for uploading firmwares, running emba commands and savin
 `uploader` app has following models
 - `FirmwareFile`: Stores path of firmware file on disk.
 - `Firmware`: This is an instance of emba run command. It has a linked `FirmwareFile` and corresponding flags for that emba run command. The path of `emba_logs` of this run is also inferred from this model. Custom fields provide additional attribute for defining expert field: `CharFieldExpertMode`, `BooleanFieldExpertMode`.
-- `Result`: This models stores the results after emba.sh aggregates them into a CSV file.
+- `Result`: This model stores the results after emba.sh aggregates them into a CSV file.
 - `DeleteFirmware`: Stores firmware model selected for deletion
 - `ResourceTimestamp`: Sores system details like cpu and memory usage at scheduled time intervals.
 ##### views.py
@@ -22,7 +22,7 @@ This app is responsible for uploading firmwares, running emba commands and savin
       /home/upload/<int:refreshed>/save_file
        
       ```
-   - `delete_file`: deletes already uploaded firmware files
+   - `delete_file`: Deletes already uploaded firmware files
       ```
       POST /home/delete/
       ```
@@ -94,7 +94,7 @@ This app is responsible for uploading firmwares, running emba commands and savin
 
 ##### boundedExecutor.py
 ###### BoundedExecutor
-The `BoundedExecutor` class is basically an extended wrapper around pythons `ThreadPoolExecutor` to support a selectable finite upper bound for running processes. Internally it uses additional `BoundedSemaphore` to track the current load, on `submit()` the semaphore is decremented and on finished process incremented.\
+The `BoundedExecutor` class is basically an extended wrapper for pythons `ThreadPoolExecutor` to support a selectable finite upper bound for running processes. Internally it uses additional `BoundedSemaphore` to track the current load, on `submit()` the semaphore is decremented and on finished process incremented.\
 On `submit_firmware`, the `Archiver` class is used to unpack the selected firmware to a new directory and also starting the `emba.sh` process with the blocking `subprocess.call`.\
 Methods are documented properly in `embark/uploader/boundedExecutor.py`
 
@@ -103,16 +103,7 @@ Unit tests labeled as `test_boundedExecutor.py`.
 
 ##### archiver.py
 ###### Archiver
-The `Archiver` class is basically an extended wrapper around shutils to support all common archive formats.\
-It supports packing, unpacking and validating of different archive types. 
-  
-Methods are documented properly in `embark/uploader/archiver.py`
-
-Unit tests labeled as `test_archiver.py`.
-
-##### archiver.py
-###### Archiver
-The `Archiver` class is basically an extended wrapper around shutils to support all common archive formats.\
+The `Archiver` class is basically an extended wrapper for shutils to support all common archive formats.\
 It supports packing, unpacking and validating of different archive types. 
   
 Methods are documented properly in `embark/uploader/archiver.py`
@@ -151,11 +142,11 @@ This app manages sign-in and sign-up functionalities.
       ```
 #### embark
 ------
-This is the settings folder for diango application. However in this project it also contains additional files.
+This is the settings folder for django application. However in this project it also contains additional files.
 ##### consumers.py
 ###### WSConsumer
-Extension of `WebsocketConsumer` class from `django-channels` to act as cosumer of websockets.
-- This class is responsible for establishing a web-socket connection from the frontend.
+Extension of `WebsocketConsumer` class from `django-channels` to act as consumer of websockets.
+- This class is responsible for establishing a websocket connection with the frontend.
 - It also accesses redis database through `CHANNEL_LAYER` declared in `settings.py` in the same folder to send real time events to frontend.
 - These events are grouped by `id` of the `Firmware` model, `emba.sh` is running for.
 ##### logreader.py
