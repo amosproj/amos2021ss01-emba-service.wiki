@@ -153,9 +153,8 @@ Extension of `WebsocketConsumer` class from `django-channels` to act as consumer
 ###### LogReader
 - Our current server implementation creates a temporary empty log file and then waits in a blocking loop for new file changes on the emba.log via the inotify wrap.
 - Whenever the log file has changed, the difference between the emba.log file and the temporary log file is calculated via a python difflib script and passed to rxpy method for further processing.
-- After extracting the relevant information a message dictionary is updated for relevant `Firmware` instance for which `emba` process in running.
+- After extracting the relevant information from the emba.log, a temporary message dictionary is updated and appended to a global dictionary which contains all messages for all running processes.
 - This message dictionary is pushed to the Redis Database to be consumed by `WSConsumer`.
-- Uses inotify_wrap.py
 - The inotify reader class uses a python wrapper for the linux system call inotify(7). In our implementation, it adds a watch on the emba.log and sends events whenever the file changed. In this way we can trigger the next steps for live reading the emba.log.
 - More details can be found in `embark/embark/logreader.py`
 
