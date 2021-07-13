@@ -6,7 +6,12 @@ At first your user together with a password needs to be registered as follows: \
 Then you can enter your credentials on the start page.
 
 ### Navigation
-The navigation is done via left sidebar, featuring the **upload/analyze page** to start the analyzer, the **service dashboard** showing the current progress and the **main dashboard** aggregating the collected data by fancy means.
+The navigation is done via left sidebar, featuring logout at the bottom.
+The following sites are accessable:
+* **main dashboard** aggregating the collected data by fancy means.
+* **upload/analyze page** to start the analyzer
+* **service dashboard** showing the current progress
+* **report dashboard** listing detailed information about processed firmware for further use
 
 ### Main Dashboard
 This includes:
