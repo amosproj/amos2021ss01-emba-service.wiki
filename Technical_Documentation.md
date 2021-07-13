@@ -30,9 +30,25 @@ Unittest labeled as `test_boundedExecutor`.
 
 For live data exchange between server and client, the Django framework provides us with websocket communication via asgi, which is also called Django Channels. For server side handling the framework has the consumers.py class in place, whereas for client side handling you just have to open a websocket connection, opening the IP and Port specified in the backend. As a result, multiple clients can connect to the backend. The url routing is declared in the routing.py file, which is the equivalent to the urls.py file for HTTP communication.
 
-### Frontend - embaServiceDashboard.js
+### Frontend
+###embaServiceDashboard.js
 
 This script running on client side, takes the messages sent via websocket, to show live information about running emba processes in the backend. Currently, it displays the percentage, the current module as well as the current phase, the emba process is currently in. In the future, it shows a container per process with the previous information extended by the firmware name and some other details about the backend procedures.
+
+###alertBox.js
+This script provides alert functionalities to display success and error alerts to user. These functions can be used across the project when there is something to notify to the user.
+
+###accumulatedReport.js
+This script generates reports from the data collected on analyzing the firmware . These reports will be displayed in the main dashboard.
+
+###fileUpload.js
+This script allows the user to upload the firmware files and then send to the backend to save files locally.
+
+###main.js
+This script contains functionalities related to navigation menu and also contains the delete firmware functionality .
+
+###mainDashboard.js
+This script generates the report of system load and also validates the login.
 
 ### Backend - consumers.py
 
