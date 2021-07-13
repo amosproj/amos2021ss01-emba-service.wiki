@@ -167,6 +167,15 @@ Just like `urls.py` a file containing routes for web-sockets to corresponding ex
 ### Frontend
 * **embaServiceDashboard.js:**
 This script running on client side, takes the messages sent via websocket, to show live information about running emba processes in the backend. Currently, it displays the percentage, the current module as well as the current phase, the emba process is currently in. In the future, it shows a container per process with the previous information extended by the firmware name and some other details about the backend procedures.
+- `signup`: For new user
+      ```
+      POST /signup
+      Request: {
+          "email": "",
+          "password": "",
+          "confirm_password": ""
+        }
+      ```
 
 * **alertBox.js:**
 This script provides alert functionalities to display success and error alerts to user. These functions can be used across the project when there is something to notify for the user.
