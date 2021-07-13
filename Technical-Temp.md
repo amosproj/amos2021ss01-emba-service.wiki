@@ -169,28 +169,47 @@ Just like `urls.py` a file containing routes for web-sockets to corresponding ex
 This script running on client side, takes the messages sent via websocket, to show live information about running emba processes in the backend. Currently, it displays the percentage, the current module as well as the current phase, the emba process is currently in. In the future, it shows a container per process with the previous information extended by the firmware name and some other details about the backend procedures.
   ```
   - `Socket.onmessage`: After the socket connection is established and once the socket provides message this function helps in binding the messages to 
-                        and creating the container
-  - `makeProgress()`  : Update the Progress bar with the percentage of progress made in Analyzing the Firmware
-  - `cancelLog()`     : Removes the container from the UI
+                        and creating the container.
+  - `makeProgress()`  : Update the Progress bar with the percentage of progress made in Analyzing the Firmware.
+  - `cancelLog()`     : Removes the container from the UI.
   ```
-   
+
 * **alertBox.js:**
 This script provides alert functionalities to display success and error alerts to user. These functions can be used across the project when there is something to notify for the user.
+  ```
+  - `errorAlert()`    : Displays Alert message if something is failed.
+  - `successAlert()`  : Display success message to user.
+  - `promptAlert()`   : For any input which is required to be entered by user.  
+  ```
 
 * **accumulatedReport.js:**
 This script generates reports from the data collected on analyzing the firmware . These reports will be displayed in the main dashboard.
+   ```
+  - `getRandomColors()`        : Get Random Colors for the Charts. 
+  - `get_accumulated_reports()`: Gets Accumulated data of all firmware scans analyzed.
+  - `promptAlert()`            : For any input which is required to be entered by user.  
+  ```
 
 * **fileUpload.js:**
 This script allows the user to upload the firmware files and make post calls to  backend to save files locally.
+  ```
+  - `showFiles()`: This function binds file name to div which will be displayed to user.
+  - `postFiles()`: Makes Ajax call and save files locally.  
+  ```
 
 * **main.js:**
 This script contains functionalities related to navigation menu and also contains the delete firmware functionality .
+   ```
+  - `expertModeOn()` : To toggle expert mode option during analysing the Firmware.
+  - `confirmDelete()`: To show a window on confirmation screen asking the user to confirm deletion of firmware file.  
+  ```
 
 * **mainDashboard.js:**
 This script generates the report of system load and also validates the login.
-
-
-
+   ```
+  - `check_login()`  : Validates the Login.
+  - `get_load()`     : Get Load of Time , CPU and Memory Percentage.
+  ```
  
 ## Docker and docker-compose.
 - We use a single `Dockerfile` to take code from `emba` and `embark` folders and install all dependencies for our docker image.
