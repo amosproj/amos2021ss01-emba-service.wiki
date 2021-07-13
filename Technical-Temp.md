@@ -167,11 +167,13 @@ Just like `urls.py` a file containing routes for web-sockets to corresponding ex
 ### Frontend
 * **embaServiceDashboard.js:**
 This script running on client side, takes the messages sent via websocket, to show live information about running emba processes in the backend. Currently, it displays the percentage, the current module as well as the current phase, the emba process is currently in. In the future, it shows a container per process with the previous information extended by the firmware name and some other details about the backend procedures.
+  ```
   - `Socket.onmessage`: After the socket connection is established and once the socket provides message this function helps in binding the messages to 
                         and creating the container
-       ```
-      ```
-
+  - `makeProgress()`  : Update the Progress bar with the percentage of progress made in Analyzing the Firmware
+  - `cancelLog()`     : Removes the container from the UI
+  ```
+   
 * **alertBox.js:**
 This script provides alert functionalities to display success and error alerts to user. These functions can be used across the project when there is something to notify for the user.
 
