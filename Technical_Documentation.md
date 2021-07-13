@@ -34,19 +34,19 @@ For live data exchange between server and client, the Django framework provides 
 * **embaServiceDashboard.js:**
 This script running on client side, takes the messages sent via websocket, to show live information about running emba processes in the backend. Currently, it displays the percentage, the current module as well as the current phase, the emba process is currently in. In the future, it shows a container per process with the previous information extended by the firmware name and some other details about the backend procedures.
 
-###alertBox.js
-This script provides alert functionalities to display success and error alerts to user. These functions can be used across the project when there is something to notify to the user.
+* **alertBox.js:**
+This script provides alert functionalities to display success and error alerts to user. These functions can be used across the project when there is something to notify for the user.
 
-###accumulatedReport.js
+* **accumulatedReport.js:**
 This script generates reports from the data collected on analyzing the firmware . These reports will be displayed in the main dashboard.
 
-###fileUpload.js
-This script allows the user to upload the firmware files and then send to the backend to save files locally.
+* **fileUpload.js:**
+This script allows the user to upload the firmware files and make post calls to  backend to save files locally.
 
-###main.js
+* **main.js:**
 This script contains functionalities related to navigation menu and also contains the delete firmware functionality .
 
-###mainDashboard.js
+* **mainDashboard.js:**
 This script generates the report of system load and also validates the login.
 
 ### Backend - consumers.py
