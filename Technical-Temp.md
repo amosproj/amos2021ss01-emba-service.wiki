@@ -190,6 +190,8 @@ This script running on client side, takes the messages sent via websocket, to sh
   - `Socket.onmessage`: After the socket connection is established and once the socket provides message this function helps in binding the messages to 
                         and creating the container.
   - `makeProgress()`  : Update the Progress bar with the percentage of progress made in Analyzing the Firmware.
+  - `livelog_phase()` : Append new phase messages to the container
+  - `livelog_module()`: Append new module messages to the container
   - `cancelLog()`     : Removes the container from the UI.
   ```
 
