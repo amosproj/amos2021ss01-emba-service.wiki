@@ -8,7 +8,7 @@ Then you can enter your credentials to login on the Authentication page.
 ### Navigation
 The navigation is done via left sidebar, featuring logout at the bottom.
 The following sites are accessable:
-* **main dashboard** aggregating the collected data by fancy means.
+* [**main dashboard**](#Main Dashboard) aggregating the collected data by fancy means.
 * **upload/analyze page** to start the analyzer
 * **service dashboard** showing the current progress
 * **report dashboard** listing detailed information about processed firmware for further use
