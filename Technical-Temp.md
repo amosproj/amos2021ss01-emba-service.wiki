@@ -110,6 +110,15 @@ Methods are documented properly in `embark/uploader/archiver.py`
 
 Unit tests labeled as `test_archiver.py`.
 
+##### archiver.py
+###### Archiver
+The `Archiver` class is basically an extended wrapper around shutils to support all common archive formats.\
+It supports packing, unpacking and validating of different archive types. 
+  
+Methods are documented properly in `embark/uploader/archiver.py`
+
+Unit tests labeled as `test_archiver.py`.
+
 ##### forms.py
 The current forms are generated from above defined models. The forms additionally take care of html attributes like expert mode and class on instancing.\
 See https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/ for further information.
@@ -159,10 +168,20 @@ Extension of `WebsocketConsumer` class from `django-channels` to act as cosumer 
 - The inotify reader class uses a python wrapper for the linux system call inotify(7). In our implementation, it adds a watch on the emba.log and sends events whenever the file changed. In this way we can trigger the next steps for live reading the emba.log.
 - More details can be found in `embark/embark/logreader.py`
 
-
 ##### routing.py
 Just like `urls.py` a file containing routes for web-sockets to corresponding extentions of `WebsocketConsumer` class from `django-channels`
 
+##### runapscheduler.py
+###### runapscheduler command
+
+- started as command in the `entrypoint.sh` via `python3 manage.py runapscheduler --test &`, this runs in a seperate task
+- starts a logger, which sampels the system load in a predefined timespan and saves it into ResourceTimestamp model
+- also registrating a cleanup task to prevent excessive database usage
+- relying on apscheduler for adding tasks
+- flags: 
+    * `<>`: sample every hour - delete after 2 weeks \
+    * `--test`: sample every second - delete after 5 minutes
+- For more details see the code `embark/uploader/management/commands/runapscheduler.py`or the official django documentation: https://docs.djangoproject.com/en/3.2/howto/custom-management-commands/
 
 ### Frontend
 * **embaServiceDashboard.js:**
