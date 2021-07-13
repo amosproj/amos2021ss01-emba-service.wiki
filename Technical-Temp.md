@@ -50,7 +50,7 @@ This app is responsible for uploading firmwares, running emba commands and savin
       
       Response: HTML('templates/uploader/embaServiceDashboard.html')
       ```
-   - `report_dashboard`: Renders the service dashboard on click of reports option in Main Menu.
+   - `report_dashboard`: Renders the report dashboard on click of reports option in Main Menu.
       ```
       GET /home/reportDashboard/
 
